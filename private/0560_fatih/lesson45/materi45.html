@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi · Mengenal Sudut dan Pengukurannya · Fatih</title>
+<link rel="icon" type="image/svg+xml" href="../../../assets/logo1.svg">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1419;--card:#1c2533;--border:#2a3a4a;--border2:#344858;
+    --steel:#4a90b8;--steel-light:#7ab8d8;--steel-bg:rgba(74,144,184,0.1);
+    --amber:#f0a830;--amber-light:#f8c870;--amber-bg:rgba(240,168,48,0.1);
+    --green:#48c870;--green-bg:rgba(72,200,112,0.1);--green-light:#80e0a0;
+    --red:#e85040;--red-bg:rgba(232,80,64,0.08);
+    --violet:#7c3aed;--violet-bg:rgba(124,58,237,0.1);--violet-light:#a78bfa;
+    --text:#dce8f0;--text-mid:#9ab0c0;--text-muted:#586878;
+    --shadow:rgba(0,0,0,0.4);--track:#263545;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 70% 20%,rgba(74,144,184,0.06) 0%,transparent 55%);pointer-events:none;}
+
+  nav{padding:1rem 2rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid var(--border);background:rgba(15,20,25,0.9);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;font-family:'Rajdhani',sans-serif;font-size:0.82rem;font-weight:600;letter-spacing:1px;}
+  nav a{color:var(--text-muted);text-decoration:none;transition:color 0.2s;}
+  nav a:hover{color:var(--steel-light);}
+  nav span{color:var(--border2);}
+  nav .cur{color:var(--amber);}
+
+  .track-strip{position:fixed;bottom:0;left:0;right:0;height:24px;background:var(--track);z-index:5;border-top:2px solid var(--border2);overflow:hidden;}
+  .sleepers{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 18px,var(--border) 18px,var(--border) 24px);animation:roll 3s linear infinite;}
+  @keyframes roll{from{background-position:0 0;}to{background-position:-42px 0;}}
+  .track-rail{position:absolute;left:0;right:0;height:3px;background:var(--border2);}
+  .track-rail:first-of-type{top:7px;}.track-rail:last-of-type{top:14px;}
+
+  .wrap{max-width:680px;margin:0 auto;padding:2.5rem 1.5rem 5rem;position:relative;z-index:1;}
+  .sec-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--amber-bg);border:1px solid rgba(240,168,48,0.4);color:var(--amber);font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:0.28rem 0.9rem;border-radius:4px;margin-bottom:1.3rem;}
+  h1{font-family:'Rajdhani',sans-serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:700;margin-bottom:0.6rem;line-height:1.3;letter-spacing:1px;}
+  h1 span{color:var(--amber);}
+  .intro{color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:2rem;}
+
+  .dots{display:flex;gap:0.5rem;justify-content:center;margin-bottom:1.8rem;flex-wrap:wrap;}
+  .dot{width:8px;height:8px;border-radius:2px;background:var(--border2);transition:all 0.3s;cursor:pointer;}
+  .dot.active{background:var(--amber);box-shadow:0 0 8px rgba(240,168,48,0.5);transform:scaleX(1.5);}
+  .dot.done{background:#8c5a2d;}
+
+  .slide{display:none;animation:fadeUp 0.35s ease;}
+  .slide.active{display:block;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;margin-bottom:1.1rem;box-shadow:0 4px 14px var(--shadow);position:relative;overflow:hidden;}
+  .card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber),transparent);}
+  .card-label{font-family:'Rajdhani',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;margin-bottom:0.9rem;}
+  .card-label.violet{color:var(--violet-light);}
+  .card-label.steel{color:var(--steel-light);}
+  .card-label.amber{color:var(--amber);}
+  .card-label.green{color:var(--green);}
+  .card h2{font-family:'Rajdhani',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:0.7rem;line-height:1.4;letter-spacing:0.5px;}
+  .card p{color:var(--text-mid);font-size:0.9rem;line-height:1.7;}
+  .card p strong{color:var(--text);}
+
+  .hl{border-radius:8px;padding:1rem 1.2rem;margin:1rem 0;font-size:0.88rem;line-height:1.6;}
+  .hl-violet{background:var(--violet-bg);border:1px solid rgba(124,58,237,0.35);}
+  .hl-steel{background:var(--steel-bg);border:1px solid rgba(74,144,184,0.35);}
+  .hl-amber{background:var(--amber-bg);border:1px solid rgba(240,168,48,0.35);}
+  .hl-green{background:var(--green-bg);border:1px solid rgba(72,200,112,0.35);}
+  .hl-red{background:var(--red-bg);border:1px solid rgba(232,80,64,0.3);}
+  .hl-violet strong{color:var(--violet-light);}
+  .hl-steel strong{color:var(--steel-light);}
+  .hl-amber strong{color:var(--amber);}
+  .hl-green strong{color:var(--green);}
+  .hl-red strong{color:var(--red);}
+
+  .callout{display:flex;gap:0.8rem;align-items:flex-start;background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.9rem 1rem;margin:1rem 0;font-size:0.87rem;color:var(--text-mid);line-height:1.6;}
+  .callout-icon{font-size:1.2rem;flex-shrink:0;}
+
+  .tip-list{list-style:none;margin:0.8rem 0;}
+  .tip-list li{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.88rem;color:var(--text-mid);margin-bottom:0.5rem;line-height:1.55;}
+  .tip-list li::before{content:'→';color:var(--amber);font-weight:700;flex-shrink:0;}
+
+  .nav-btns{display:flex;gap:0.8rem;margin-top:1.5rem;}
+  .btn{padding:0.75rem 1.6rem;border-radius:6px;border:none;font-family:'Rajdhani',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;letter-spacing:1px;}
+  .btn-ghost{background:transparent;border:1px solid var(--border2);color:var(--text-muted);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber);}
+  .btn-primary{background:linear-gradient(135deg,var(--amber-light),#c9820f);color:#08131c;font-weight:800;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(240,168,48,0.35);}
+  .btn:disabled{opacity:0.4;cursor:default;}
+
+  .finish{text-align:center;padding:2.5rem 1.8rem;}
+  .finish-icon{font-size:4rem;display:block;margin-bottom:1rem;animation:bounce 1s ease-in-out infinite alternate;}
+  @keyframes bounce{from{transform:translateY(0);}to{transform:translateY(-10px);}}
+  .finish-title{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber);letter-spacing:3px;margin-bottom:0.6rem;}
+  .finish-desc{color:var(--text-muted);font-size:0.9rem;line-height:1.7;margin-bottom:1rem;}
+  .xp{display:inline-block;background:var(--amber-bg);border:1px solid rgba(240,168,48,0.35);color:var(--amber);padding:0.35rem 1.1rem;border-radius:4px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:2px;margin-bottom:1.5rem;}
+  .finish-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+  /* ===== number-sequence diagram (rendered by JS) ===== */
+  .seq-wrap{display:flex;justify-content:center;margin:0.9rem 0 0.4rem;}
+  .seq-svg{width:100%;height:auto;overflow:visible;}
+  .seq-svg .sb{fill:var(--track);stroke:var(--border2);stroke-width:2;}
+  .seq-svg .sb.q{fill:var(--amber-bg);stroke:var(--amber);stroke-dasharray:5 4;}
+  .seq-svg .sb.ans{fill:var(--green-bg);stroke:var(--green);}
+  .seq-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .seq-svg .sn{font-size:22px;fill:var(--text);}
+  .seq-svg .sn.q{fill:var(--amber);}
+  .seq-svg .sn.ans{fill:var(--green-light);}
+  .seq-svg .sl{font-size:17px;}
+  .seq-svg .arc{fill:none;stroke-width:2.2;}
+  .seq-svg .c-amber{stroke:var(--amber);} .seq-svg text.c-amber{fill:var(--amber);stroke:none;}
+  .seq-svg .c-red{stroke:var(--red);} .seq-svg text.c-red{fill:var(--red);stroke:none;}
+  .seq-svg .c-violet{stroke:var(--violet-light);} .seq-svg text.c-violet{fill:var(--violet-light);stroke:none;}
+  .seq-svg .c-steel{stroke:var(--steel-light);} .seq-svg text.c-steel{fill:var(--steel-light);stroke:none;}
+  .seq-svg .ah-amber{fill:var(--amber);} .seq-svg .ah-red{fill:var(--red);}
+  .seq-svg .ah-violet{fill:var(--violet-light);} .seq-svg .ah-steel{fill:var(--steel-light);}
+  .seq-cap{text-align:center;font-family:'Rajdhani',sans-serif;font-size:0.76rem;letter-spacing:0.5px;color:var(--text-muted);margin-bottom:0.5rem;}
+
+  /* equation lines */
+  .eq{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.2rem;text-align:center;letter-spacing:1px;color:var(--text);margin:0.35rem 0;}
+  .eq .op{color:var(--text-muted);padding:0 0.15rem;}
+  .eq .ok{color:var(--green-light);}
+  .eq .am{color:var(--amber);}
+  .eq .vi{color:var(--violet-light);}
+  .eq.sm{font-size:1rem;}
+
+  /* pair-check chips */
+  .chk-row{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin:0.8rem 0 0.4rem;}
+  .chk{background:var(--track);border:1px solid rgba(72,200,112,0.5);border-radius:8px;padding:0.4rem 0.8rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.95rem;color:var(--text);}
+  .chk b{color:var(--green);margin-left:0.35rem;}
+  .chk.bad{border-color:rgba(232,80,64,0.5);}
+  .chk.bad b{color:var(--red);}
+
+  /* thinking steps */
+  .think-steps{display:flex;flex-direction:column;gap:0.5rem;margin:1rem 0;}
+  .think-step{display:flex;gap:0.7rem;align-items:flex-start;background:var(--track);border:1px solid var(--border2);border-radius:8px;padding:0.7rem 0.9rem;font-size:0.85rem;color:var(--text-mid);line-height:1.55;}
+  .think-step .tq{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber);flex-shrink:0;min-width:1.1rem;}
+  .think-step strong{color:var(--text);}
+
+  /* quote */
+  .quote{border-left:3px solid var(--amber);background:var(--amber-bg);border-radius:0 8px 8px 0;padding:0.9rem 1.1rem;margin:1rem 0;font-size:0.95rem;line-height:1.65;color:var(--amber-light);font-weight:700;}
+
+  /* flow */
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0.3rem;margin:1.1rem 0;}
+  .flow-box{width:100%;max-width:400px;text-align:center;background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.7rem 1rem;font-size:0.88rem;color:var(--text);line-height:1.5;}
+  .flow-box.key{border-color:var(--amber);background:var(--amber-bg);font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1.5px;color:var(--amber-light);}
+  .flow-box.end{border-color:rgba(72,200,112,0.5);background:var(--green-bg);}
+  .flow-box.end strong{color:var(--green);}
+  .flow-arrow{color:var(--text-muted);font-size:1.1rem;line-height:1;}
+
+  /* ===== lesson 36: geometry diagrams ===== */
+  .geo-wrap{display:flex;justify-content:center;margin:0.9rem 0 0.4rem;}
+  .geo-svg{width:100%;max-width:340px;height:auto;overflow:visible;}
+  .geo-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .geo-svg .gd{font-size:15px;fill:var(--text);}
+  .geo-svg .gd.am{fill:var(--amber);}
+  .geo-svg .gi{font-size:16px;fill:var(--text);}
+  .geo-svg .gi.big{font-size:20px;}
+  .geo-svg .gs{font-size:11px;fill:var(--text-muted);font-weight:700;letter-spacing:0.5px;}
+  .g-steel{fill:rgba(74,144,184,0.22);stroke:#4a90b8;stroke-width:2.5;stroke-linejoin:round;}
+  .g-amber{fill:rgba(240,168,48,0.2);stroke:#f0a830;stroke-width:2.5;stroke-linejoin:round;}
+  .g-green{fill:rgba(72,200,112,0.18);stroke:#48c870;stroke-width:2.5;stroke-linejoin:round;}
+  .g-cut{fill:rgba(124,58,237,0.14);stroke:#a78bfa;stroke-width:2.5;stroke-dasharray:6 4;stroke-linejoin:round;}
+  .g-out{fill:none;stroke:#f0a830;stroke-width:4.5;stroke-linejoin:round;}
+  .g-aux{stroke:#586878;stroke-width:2;stroke-dasharray:5 4;}
+  .g-tick{stroke:#f0a830;stroke-width:2.5;}
+  .legend{display:flex;flex-wrap:wrap;gap:0.4rem 1.1rem;justify-content:center;font-size:0.78rem;color:var(--text-mid);margin:0.3rem 0 0.8rem;}
+  .lg{display:flex;align-items:center;gap:0.4rem;}
+  .sw{width:14px;height:14px;border-radius:3px;border:2px solid;display:inline-block;}
+  .sw.steel{border-color:#4a90b8;background:rgba(74,144,184,0.22);}
+  .sw.amber{border-color:#f0a830;background:rgba(240,168,48,0.2);}
+  .sw.cut{border-color:#a78bfa;background:rgba(124,58,237,0.14);border-style:dashed;}
+  .sw.line{border:none;height:4px;width:18px;background:#f0a830;border-radius:2px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin:0.8rem 0;}
+  @media (max-width:540px){.two{grid-template-columns:1fr;}}
+  .strat{background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.9rem 0.8rem 0.8rem;}
+  .strat-t{font-family:'Rajdhani',sans-serif;font-size:0.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-bottom:0.2rem;}
+  .strat-t.a{color:var(--violet-light);} .strat-t.b{color:var(--amber);}
+  .strat .geo-svg{max-width:250px;}
+  .strat .eq{font-size:0.98rem;}
+
+  /* ===== lesson 37: data charts & tables ===== */
+  .ch-svg{width:100%;max-width:400px;height:auto;overflow:visible;}
+  .ch-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .ch-svg .ax{font-size:12px;fill:#9ab0c0;}
+  .ch-svg .ax.l{text-anchor:end;}
+  .ch-svg .vl{font-size:14px;fill:#dce8f0;}
+  .ch-svg .at{font-size:11px;fill:#586878;letter-spacing:1px;}
+  .ch-svg .gr{stroke:#2a3a4a;stroke-width:1;}
+  .ch-svg .axl{stroke:#344858;stroke-width:2;}
+  .ch-svg .b-st{fill:rgba(74,144,184,0.5);stroke:#4a90b8;stroke-width:2;}
+  .ch-svg .b-am{fill:rgba(240,168,48,0.45);stroke:#f0a830;stroke-width:2;}
+  .ch-svg .ln{fill:none;stroke:#7ab8d8;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+  .ch-svg .dt-st{fill:#1c2533;stroke:#7ab8d8;stroke-width:3;}
+  .ch-svg .dt-am{fill:#f0a830;stroke:#f8c870;stroke-width:3;}
+  .ch-svg .wf{fill:#263545;stroke:#344858;stroke-width:1.5;}
+  .ch-svg .wf.on{fill:rgba(240,168,48,0.55);stroke:#f0a830;}
+
+  .dt{border-collapse:separate;border-spacing:0;margin:0.4rem auto;min-width:230px;border:1px solid #344858;border-radius:10px;overflow:hidden;font-family:'Rajdhani',sans-serif;}
+  .dt caption{caption-side:top;font-size:0.78rem;color:#586878;letter-spacing:0.5px;padding-bottom:0.5rem;font-weight:700;}
+  .dt th{background:#263545;color:#f0a830;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.55rem 0.7rem;text-align:center;font-weight:700;}
+  .dt th:first-child,.dt td:first-child{text-align:left;}
+  .dt th.der{color:#48c870;}
+  .dt td{padding:0.5rem 0.7rem;border-top:1px solid #2a3a4a;font-weight:700;font-size:1.02rem;color:#dce8f0;text-align:center;}
+  .dt td:first-child{color:#9ab0c0;}
+  .dt td.der{color:#80e0a0;}
+  .dt tr.sum td{background:rgba(240,168,48,0.1);color:#f8c870;}
+  .dt-wrap{display:block;overflow-x:auto;margin:0.8rem 0;}
+  .dt-wrap .dt{margin:0.4rem auto;}
+  @media (max-width:480px){.dt th{font-size:0.7rem;letter-spacing:0.5px;padding:0.5rem 0.45rem;}.dt td{padding:0.45rem 0.45rem;font-size:0.95rem;}}
+
+  .cg-row{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin:0.7rem 0;}
+  .cg{background:#263545;border:1px solid #344858;border-radius:8px;padding:0.35rem 0.75rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.9rem;color:#dce8f0;}
+  .cg b{margin-left:0.4rem;}
+  .cg.up b{color:#48c870;} .cg.dn b{color:#e85040;}
+
+  .picto{display:flex;flex-direction:column;gap:0.35rem;margin:0.9rem auto;max-width:360px;}
+  .picto-r{display:flex;align-items:center;gap:0.7rem;background:#263545;border:1px solid #344858;border-radius:8px;padding:0.4rem 0.8rem;}
+  .picto-n{font-family:'Rajdhani',sans-serif;font-weight:800;color:#dce8f0;width:3.2rem;font-size:0.95rem;}
+  .picto-b{font-size:1.05rem;letter-spacing:1px;line-height:1.3;}
+
+  .fk{border-radius:10px;padding:0.8rem 1rem;margin:0.6rem 0;border:1px solid;}
+  .fk-t{font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.25rem;}
+  .fk-q{font-size:0.92rem;color:#dce8f0;line-height:1.55;font-weight:700;}
+  .fk-w{font-size:0.8rem;color:#9ab0c0;margin-top:0.35rem;line-height:1.55;}
+  .fk.f{background:rgba(74,144,184,0.1);border-color:rgba(74,144,184,0.4);} .fk.f .fk-t{color:#7ab8d8;}
+  .fk.k{background:rgba(72,200,112,0.1);border-color:rgba(72,200,112,0.4);} .fk.k .fk-t{color:#48c870;}
+  .fk.a{background:rgba(232,80,64,0.08);border-color:rgba(232,80,64,0.35);} .fk.a .fk-t{color:#e85040;}
+
+  /* ===== lesson 38: checkpoint ===== */
+  .route{display:flex;align-items:flex-start;justify-content:center;margin:1.4rem 0 1.1rem;}
+  .stn{width:80px;text-align:center;flex-shrink:0;}
+  .stn-dot{width:58px;height:58px;border-radius:50%;border:3px solid var(--amber);background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 0.5rem;box-shadow:0 0 14px rgba(240,168,48,0.25);}
+  .stn:nth-child(3) .stn-dot{border-color:var(--violet-light);background:var(--violet-bg);box-shadow:0 0 14px rgba(124,58,237,0.3);}
+  .stn:nth-child(5) .stn-dot{border-color:var(--green);background:var(--green-bg);box-shadow:0 0 14px rgba(72,200,112,0.25);}
+  .stn-t{font-family:'Rajdhani',sans-serif;font-weight:800;letter-spacing:2px;font-size:0.95rem;color:var(--text);}
+  .stn-d{font-size:0.74rem;color:var(--text-muted);line-height:1.4;margin-top:0.15rem;}
+  .rail-seg{flex:1;min-width:18px;height:4px;margin-top:27px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--steel) 0,var(--steel) 10px,transparent 10px,transparent 16px);}
+  .geo-svg .g-amber{fill:rgba(240,168,48,0.2);stroke:#f0a830;stroke-width:2.5;stroke-linejoin:round;}
+
+  .ck{display:flex;gap:0.8rem;align-items:center;background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.7rem 0.9rem;margin-bottom:0.45rem;cursor:pointer;transition:all 0.15s;user-select:none;}
+  .ck:hover{border-color:var(--amber);}
+  .ck-box{width:26px;height:26px;border-radius:7px;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:transparent;font-weight:900;font-size:0.95rem;transition:all 0.15s;}
+  .ck.on{border-color:rgba(72,200,112,0.5);background:var(--green-bg);}
+  .ck.on .ck-box{border-color:var(--green);background:rgba(72,200,112,0.2);color:var(--green);}
+  .ck-n{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber);flex-shrink:0;width:1rem;}
+  .ck-q{font-size:0.9rem;color:var(--text);font-weight:700;line-height:1.5;}
+  .motto{text-align:center;margin:1.2rem 0 0.4rem;padding:1.1rem 1rem;border:1px solid var(--border2);border-radius:12px;background:linear-gradient(180deg,rgba(240,168,48,0.07),transparent);}
+  .motto div{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:1.5px;line-height:1.7;}
+  .motto .m1{color:var(--amber);} .motto .m2{color:var(--violet-light);} .motto .m3{color:var(--green);}
+
+  /* ===== lesson 39: perbandingan & skala ===== */
+  .fruit-box{display:flex;justify-content:center;gap:0.9rem;flex-wrap:wrap;margin:1.1rem 0 0.6rem;}
+  .fb{background:var(--track);border:2px solid;border-radius:12px;padding:0.6rem 1rem;text-align:center;min-width:120px;}
+  .fb.r{border-color:rgba(232,80,64,0.6);} .fb.g{border-color:rgba(72,200,112,0.6);}
+  .fb .em{font-size:1.9rem;letter-spacing:2px;line-height:1.35;display:block;}
+  .fb .nm{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1.5px;margin-top:0.2rem;}
+  .fb.r .nm{color:var(--red);} .fb.g .nm{color:var(--green);}
+  .ratio-big{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.5rem;text-align:center;letter-spacing:2px;margin:0.6rem 0 0.1rem;color:var(--text);}
+  .ratio-big .rd{color:var(--red);} .ratio-big .rg{color:var(--green);} .ratio-big .op{color:var(--text-muted);padding:0 0.2rem;}
+
+  .bm{display:flex;gap:3px;margin:0.5rem 0 0;}
+  .bm .b{flex:1 1 0;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;border:2px solid;}
+  .bm .b.r{background:rgba(232,80,64,0.25);border-color:#e85040;}
+  .bm .b.g{background:rgba(72,200,112,0.22);border-color:#48c870;}
+  .brk-row{display:flex;gap:3px;margin-top:4px;}
+  .brk{border:2px solid;border-top:none;border-radius:0 0 8px 8px;padding:0.25rem 0.3rem 0.3rem;text-align:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:0.5px;}
+  .brk.r{border-color:#e85040;color:#f4a090;flex:2 1 0;} .brk.g{border-color:#48c870;color:#80e0a0;flex:3 1 0;}
+  .brk.a{border-color:#f0a830;color:#f8c870;flex:1 1 100%;}
+
+  .grp-row{display:flex;align-items:center;gap:0.8rem;margin:0.5rem 0;}
+  .grp-lab{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.05rem;min-width:3.7rem;color:var(--amber);}
+  .grp-set{display:flex;gap:0.45rem;flex-wrap:wrap;}
+  .grp{background:var(--track);border:1px dashed var(--border2);border-radius:8px;padding:0.2rem 0.5rem;font-size:1rem;letter-spacing:1px;line-height:1.45;white-space:nowrap;}
+
+  @media (max-width:480px){.grp{font-size:0.8rem;padding:0.15rem 0.35rem;letter-spacing:0;}.grp-lab{min-width:3.1rem;font-size:0.95rem;}.grp-row{gap:0.5rem;}.grp-set{gap:0.3rem;}}
+  .rx{margin:1rem 0;}
+  .rx-h,.rx-row,.rx-mul{display:grid;grid-template-columns:1fr auto 1fr;gap:0.5rem;align-items:center;}
+  .rx-h{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.72rem;letter-spacing:2px;color:var(--text-muted);text-align:center;margin-bottom:0.4rem;}
+  .rx-c{background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.55rem 0.4rem;text-align:center;font-size:1.25rem;line-height:1.35;}
+  .rx-c small{display:block;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1px;color:var(--text-mid);margin-top:0.15rem;}
+  .rx-c.ans{border-color:rgba(72,200,112,0.55);background:var(--green-bg);}
+  .rx-c.ans small{color:var(--green);}
+  .rx-ar{color:var(--text-muted);font-size:1.2rem;}
+  .rx-mul{margin:0.35rem 0;}
+  .rx-mul .x{justify-self:center;background:var(--amber-bg);border:1px solid rgba(240,168,48,0.45);color:var(--amber);border-radius:99px;padding:0.15rem 0.8rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.95rem;letter-spacing:1px;}
+  .rx-mul .sp{width:1.2rem;}
+
+
+  /* ===== lesson 40: logika deduksi ===== */
+  .clue{display:flex;gap:0.7rem;align-items:flex-start;background:var(--track);border:1px solid var(--border2);border-left:4px solid var(--amber);border-radius:8px;padding:0.6rem 0.9rem;margin:0.4rem 0;font-size:0.88rem;color:var(--text-mid);line-height:1.5;}
+  .clue .cn{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber);}
+  .clue strong{color:var(--text);}
+  .cand-lab{font-family:'Rajdhani',sans-serif;font-size:0.74rem;font-weight:700;letter-spacing:1.5px;color:var(--text-muted);text-align:center;margin-top:0.7rem;text-transform:uppercase;}
+  .cand-row{display:flex;gap:0.4rem;flex-wrap:wrap;justify-content:center;margin:0.3rem 0;}
+  .cand{min-width:46px;text-align:center;padding:0.35rem 0.6rem;border-radius:8px;background:var(--track);border:2px solid var(--border2);font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);}
+  .cand.out{opacity:0.4;text-decoration:line-through;border-color:var(--red);color:var(--red);}
+  .cand.win{border-color:var(--green);background:var(--green-bg);color:var(--green-light);}
+  .dt td.y{color:#48c870;background:rgba(72,200,112,0.12);}
+  .dt td.n{color:#e85040;background:rgba(232,80,64,0.07);}
+  .q-row{display:flex;gap:0.35rem;justify-content:center;align-items:center;margin:0.7rem 0;}
+  .q-ar{color:var(--text-muted);font-size:1.1rem;}
+  .q-dir{display:flex;justify-content:space-between;font-family:'Rajdhani',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:2px;color:var(--text-muted);margin:0.5rem 0.4rem 0;}
+  .slot{flex:1 1 0;max-width:96px;text-align:center;border:2px dashed var(--border2);border-radius:10px;padding:0.45rem 0.2rem;background:var(--track);}
+  .slot.fill{border-style:solid;border-color:var(--amber);background:var(--amber-bg);}
+  .slot .em{font-size:1.5rem;display:block;line-height:1.3;}
+  .slot .nm{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.9rem;color:var(--text);display:block;}
+  .slot .no{font-family:'Rajdhani',sans-serif;font-size:0.68rem;letter-spacing:1px;color:var(--amber);display:block;text-transform:uppercase;}
+  @media (max-width:480px){.slot .nm{font-size:0.8rem;}.cand{min-width:40px;padding:0.3rem 0.45rem;font-size:1rem;}}
+
+  /* ===== lesson 41: peluang ===== */
+  .die-svg{width:46px;height:46px;flex-shrink:0;}
+  .die-svg .db{fill:var(--card);stroke:var(--steel-light);stroke-width:2.5;}
+  .die-svg .dp{fill:var(--text);}
+  .die-svg.on .db{stroke:var(--amber);fill:var(--amber-bg);}
+  .die-svg.on .dp{fill:var(--amber-light);}
+  .die-svg.off{opacity:0.35;}
+  .die-svg.out .db{stroke:var(--red);stroke-dasharray:5 4;fill:var(--red-bg);}
+  .die-row{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:0.8rem 0;}
+  .die-row.sm .die-svg{width:38px;height:38px;}
+  .ball-row{display:flex;flex-wrap:wrap;gap:0.15rem;justify-content:center;font-size:1.45rem;line-height:1.3;}
+  .bag{background:var(--track);border:2px dashed var(--border2);border-radius:14px;padding:0.6rem 0.8rem;text-align:center;}
+  .bag-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:2px;color:var(--amber);margin-bottom:0.2rem;text-transform:uppercase;}
+  .bag-n{font-size:0.8rem;color:var(--text-mid);margin-top:0.3rem;}
+  .pbar{display:flex;gap:3px;margin:0.45rem 0;}
+  .pbar .pc{flex:1 1 0;height:30px;border-radius:6px;border:2px solid var(--border2);background:var(--track);}
+  .pbar .pc.on{background:rgba(232,80,64,0.28);border-color:#e85040;}
+  .pbar .pc.on.am{background:rgba(240,168,48,0.28);border-color:#f0a830;}
+  .pbar-lab{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:1px;color:var(--text-mid);margin-top:0.6rem;}
+  .pbar-lab b{color:var(--amber);}
+  .frac{display:inline-flex;flex-direction:column;align-items:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:2.1rem;line-height:1.1;margin:0 0.4rem;vertical-align:middle;}
+  .frac .nu{padding:0 0.6rem 0.1rem;border-bottom:3px solid var(--text-mid);color:var(--red);}
+  .frac .de{padding:0.1rem 0.6rem 0;color:var(--text);}
+  .frac.sm{font-size:1.3rem;margin:0 0.25rem;}
+  .frac.sm .nu{border-bottom-width:2px;}
+  .frac.am .nu{color:var(--amber);}
+  .frac.gr .nu{color:var(--green);}
+  .fx{font-family:'Rajdhani',sans-serif;font-weight:800;text-align:center;font-size:1.3rem;margin:0.7rem 0;display:flex;align-items:center;justify-content:center;gap:0.4rem;flex-wrap:wrap;color:var(--text);}
+  .fx .op{color:var(--text-muted);}
+  .fx .gt{color:var(--green-light);font-size:1.6rem;}
+  .formula{text-align:center;background:var(--amber-bg);border:1px solid var(--amber);border-radius:10px;padding:0.8rem 1rem;margin:1rem 0;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1px;color:var(--amber-light);line-height:1.6;}
+  .formula small{display:block;color:var(--text-muted);font-size:0.72rem;letter-spacing:2px;margin-bottom:0.2rem;}
+  .fr-wrap{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:0.8rem 0;}
+  .fr-labs{display:flex;flex-direction:column;gap:1.1rem;font-size:0.86rem;color:var(--text-mid);line-height:1.5;max-width:280px;}
+  .fr-labs strong{color:var(--text);}
+  .fr-labs .l1 strong{color:var(--red);} .fr-labs .l2 strong{color:var(--text);}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:1rem 0;}
+  .ex{background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.7rem 0.4rem;text-align:center;font-size:0.78rem;color:var(--text-mid);line-height:1.4;}
+  .ex .em{font-size:1.8rem;display:block;margin-bottom:0.2rem;}
+  .ex b{display:block;font-family:'Rajdhani',sans-serif;font-size:0.95rem;letter-spacing:1px;color:var(--text);}
+  .scale3{display:flex;border-radius:10px;overflow:hidden;border:1px solid var(--border2);margin:0.9rem 0 0.2rem;}
+  .scale3 .sc{flex:1;text-align:center;padding:0.6rem 0.2rem;font-family:'Rajdhani',sans-serif;font-weight:800;letter-spacing:1px;font-size:0.85rem;}
+  .scale3 .sc.x{background:rgba(232,80,64,0.15);color:#f4a090;}
+  .scale3 .sc.m{background:rgba(240,168,48,0.15);color:var(--amber-light);}
+  .scale3 .sc.p{background:rgba(72,200,112,0.15);color:var(--green-light);}
+  .scale3 .sc span{display:block;font-size:1.3rem;}
+  .kind{border:1px solid;border-radius:10px;padding:0.8rem 1rem;margin:0.7rem 0;}
+  .kind.p{background:var(--green-bg);border-color:rgba(72,200,112,0.45);}
+  .kind.m{background:var(--amber-bg);border-color:rgba(240,168,48,0.45);}
+  .kind.x{background:var(--red-bg);border-color:rgba(232,80,64,0.4);}
+  .kind-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;}
+  .kind.p .kind-t{color:var(--green);} .kind.m .kind-t{color:var(--amber);} .kind.x .kind-t{color:var(--red);}
+  .kind-d{font-size:0.86rem;color:var(--text-mid);line-height:1.55;margin:0.15rem 0 0.4rem;}
+  .kind-e{font-size:0.9rem;color:var(--text);font-weight:700;line-height:1.5;}
+  .coin-row{display:flex;gap:1rem;justify-content:center;margin:0.7rem 0;}
+  .coin{width:66px;height:66px;border-radius:50%;border:3px solid var(--amber);background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber-light);font-size:0.78rem;letter-spacing:1px;text-align:center;}
+  .setl{text-align:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:1px;color:var(--text);margin:0.5rem 0;line-height:1.5;}
+  .setl b{color:var(--amber);}
+  .pcard{width:42px;height:58px;border-radius:8px;border:2px solid var(--steel-light);background:var(--card);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);}
+  .pcard.on{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-light);}
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;margin:0.9rem 0;}
+  @media (max-width:540px){.apps{grid-template-columns:1fr;}.three{gap:0.4rem;}}
+  .app{background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.8rem;text-align:center;}
+  .app-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.9rem;letter-spacing:1.5px;color:var(--amber);text-transform:uppercase;margin-bottom:0.4rem;}
+  .app-d{font-size:0.8rem;color:var(--text-mid);line-height:1.5;margin-top:0.4rem;}
+  .app-p{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1rem;color:var(--green-light);margin-top:0.3rem;display:flex;align-items:center;justify-content:center;gap:0.3rem;flex-wrap:wrap;}
+  .spin-svg{width:104px;height:108px;}
+  .app .spin-svg{display:block;margin:0 auto;}
+  .card-row{display:flex;gap:0.4rem;justify-content:center;flex-wrap:wrap;}
+  .geo-wrap .two{width:100%;margin:0.3rem 0;}
+  .geo-wrap .bag{width:100%;}
+
+  /* ===== lesson 42: pengenalan aljabar ===== */
+  :root{--green-light:#80e0a0;--red-bg:rgba(232,80,64,0.08);}
+  .mb{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:12px;border:3px dashed var(--amber);background:var(--amber-bg);font-family:'Rajdhani',sans-serif;font-weight:800;font-size:2rem;color:var(--amber-light);line-height:1;}
+  .mb.named{border-style:solid;}
+  .mb.sm{width:38px;height:38px;border-radius:9px;border-width:2px;font-size:1.3rem;}
+  .bigeq{display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:2.4rem;line-height:1.1;color:var(--text);margin:1rem 0;letter-spacing:1px;}
+  .bigeq.xl{font-size:3.2rem;}
+  .bigeq.md{font-size:1.9rem;margin:0.7rem 0;}
+  .bigeq.sm{font-size:1.45rem;margin:0.5rem 0;}
+  .bigeq .op{color:var(--text-muted);}
+  .bigeq .nm{color:var(--steel-light);}
+  .bigeq .rs{color:var(--green-light);}
+  .bigeq .dim{color:var(--red);}
+  .vx{color:var(--amber-light);} .cf{color:var(--steel-light);} .ct{color:var(--green-light);}
+  .arrow-d{text-align:center;color:var(--text-muted);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:1px;line-height:1.5;}
+  .arrow-d b{display:block;font-size:1.3rem;color:var(--amber);}
+
+  .chain{display:flex;align-items:center;justify-content:center;gap:0.3rem;flex-wrap:wrap;margin:1.1rem 0;}
+  .tile{min-width:50px;height:50px;padding:0 0.5rem;border-radius:10px;border:2px solid;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.5rem;}
+  .tile.n{border-color:var(--steel-light);background:var(--steel-bg);color:var(--steel-light);}
+  .tile.l{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-light);}
+  .tl{width:14px;height:0;border-top:3px dashed var(--border2);}
+
+  .anat{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:0.8rem 0;}
+  .an{border:2px solid;border-radius:12px;padding:0.7rem 0.4rem;text-align:center;background:var(--track);}
+  .an-c{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:2.2rem;line-height:1.1;display:block;}
+  .an-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;display:block;margin:0.15rem 0 0.25rem;}
+  .an-d{font-size:0.76rem;color:var(--text-mid);line-height:1.4;display:block;}
+  .an.k{border-color:var(--steel-light);} .an.k .an-c,.an.k .an-t{color:var(--steel-light);}
+  .an.v{border-color:var(--amber);} .an.v .an-c,.an.v .an-t{color:var(--amber-light);}
+  .an.c{border-color:var(--green);} .an.c .an-c,.an.c .an-t{color:var(--green-light);}
+  @media (max-width:480px){.anat{gap:0.4rem;}.an-d{font-size:0.7rem;}.bigeq.xl{font-size:2.6rem;}}
+
+  .tr{display:flex;align-items:center;gap:0.7rem;background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.6rem 0.8rem;margin:0.45rem 0;}
+  .tr-o{font-size:1.6rem;flex-shrink:0;min-width:2.2rem;text-align:center;}
+  .tr-s{flex:1;font-size:0.88rem;color:var(--text);font-weight:700;line-height:1.4;}
+  .tr-s small{display:block;font-weight:600;font-size:0.76rem;color:var(--text-muted);margin-top:0.15rem;}
+  .tr-a{color:var(--text-muted);}
+  .tr-e{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.5rem;color:var(--amber-light);min-width:4.4rem;text-align:right;white-space:nowrap;}
+
+  .sc-svg{width:100%;max-width:400px;height:auto;overflow:visible;}
+  .sc-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .sc-beam{stroke:var(--steel-light);stroke-width:7;stroke-linecap:round;}
+  .sc-str{stroke:var(--border2);stroke-width:2;}
+  .sc-pan{fill:var(--track);stroke:var(--border2);stroke-width:3;stroke-linejoin:round;}
+  .sc-pv{fill:var(--border2);}
+  .sc-ball{fill:rgba(74,144,184,0.4);stroke:var(--steel-light);stroke-width:2;}
+  .sc-box{fill:var(--amber-bg);stroke:var(--amber);stroke-width:2.5;}
+  .sc-ghost{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:3 3;opacity:0.85;}
+  .sc-x{font-size:19px;fill:var(--amber-light);}
+  .sc-eq{font-size:28px;fill:var(--amber);}
+  .sc-lb{font-size:17px;fill:var(--text-mid);}
+
+  .gp{background:var(--track);border:1px solid var(--border2);border-radius:12px;padding:0.9rem 1rem;margin:0.8rem 0;}
+  .gp-h{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:2px;color:var(--amber);text-transform:uppercase;}
+  .gp-lines{border:2px dashed var(--border2);border-radius:10px;padding:0.4rem 0.9rem 0.6rem;margin:0.5rem 0;}
+  .gp-line{height:1.9rem;border-bottom:1px solid var(--border2);display:flex;align-items:flex-end;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:1px;color:var(--text-muted);}
+  .gp-sol{display:none;margin-top:0.7rem;}
+  .gp-sol.open{display:block;}
+  .rv{padding:0.5rem 1rem;font-size:0.8rem;}
+  .ask{font-size:0.84rem;color:var(--text-mid);line-height:1.55;margin-top:0.4rem;}
+  .ask strong{color:var(--amber);}
+
+  .ans-row{display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-top:0.7rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);}
+  .ans-row input,.ans-ta{background:var(--card);border:2px solid var(--border2);border-radius:8px;color:var(--text);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.15rem;padding:0.4rem 0.7rem;outline:none;}
+  .ans-row input{width:92px;text-align:center;}
+  .ans-row input:focus,.ans-ta:focus{border-color:var(--amber);}
+  .ans-ta{width:100%;min-height:76px;resize:vertical;font-family:'Nunito',sans-serif;font-weight:600;font-size:0.9rem;margin-top:0.6rem;line-height:1.5;}
+  .fbk{display:none;margin-top:0.6rem;font-size:0.85rem;border-radius:8px;padding:0.6rem 0.8rem;line-height:1.55;color:var(--text);}
+  .fbk.show{display:block;}
+  .fbk.ok{background:var(--green-bg);border:1px solid rgba(72,200,112,0.45);}
+  .fbk.no{background:var(--red-bg);border:1px solid rgba(232,80,64,0.4);}
+  .opt3{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin:0.4rem 0;}
+
+  /* ===== lesson 43: mean, median, modus ===== */
+  .c-mean{color:var(--steel-light);} .c-med{color:var(--amber-light);} .c-mod{color:var(--green-light);}
+  .ch-svg .ml{stroke:#48c870;stroke-width:2.5;stroke-dasharray:6 4;}
+  .ch-svg .mlt{font-size:13px;fill:#80e0a0;}
+  .dcards{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 0.6rem;}
+  .ncw{display:flex;flex-direction:column;align-items:center;gap:0.3rem;}
+  .nc{width:52px;height:70px;border-radius:10px;border:2px solid var(--steel-light);background:var(--card);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.7rem;color:var(--text);}
+  .nc.wide{width:64px;}
+  .nc.mean{border-color:var(--steel-light);background:var(--steel-bg);color:var(--steel-light);}
+  .nc.med{border-color:var(--amber);background:var(--amber-bg);color:var(--amber-light);box-shadow:0 0 12px rgba(240,168,48,0.3);}
+  .nc.mod{border-color:var(--green);background:var(--green-bg);color:var(--green-light);box-shadow:0 0 12px rgba(72,200,112,0.25);}
+  .nc.dim{opacity:0.45;}
+  .ncl{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase;text-align:center;min-height:0.9rem;}
+  .ncl.med{color:var(--amber);} .ncl.mod{color:var(--green);} .ncl.mean{color:var(--steel-light);}
+  .mr{font-size:1.05rem;line-height:1.3;letter-spacing:1px;}
+  .kid{display:flex;align-items:center;gap:0.6rem;background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.4rem 0.7rem;margin:0.3rem 0;}
+  .kid-n{font-family:'Rajdhani',sans-serif;font-weight:800;min-width:3.3rem;color:var(--text);}
+  .kid-m{flex:1;}
+  .kid-c{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber-light);min-width:1.6rem;text-align:right;font-size:1.15rem;}
+  .stg{font-family:'Rajdhani',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);text-align:center;margin:0.8rem 0 0.2rem;}
+  .stg b{color:var(--amber);}
+  .pool{border:2px dashed var(--steel-light);border-radius:14px;padding:0.6rem;text-align:center;background:var(--steel-bg);}
+  .pool .mr{display:block;}
+  .pool-n{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--steel-light);letter-spacing:1px;margin-top:0.2rem;}
+  .sb{background:#0b1016;border:3px solid var(--border2);border-radius:14px;padding:0.8rem;box-shadow:inset 0 0 20px rgba(0,0,0,0.5);margin:0.9rem 0;}
+  .sb-h{text-align:center;font-family:'Rajdhani',sans-serif;font-weight:800;letter-spacing:4px;color:var(--amber);font-size:0.9rem;margin-bottom:0.6rem;}
+  .sb-g{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;}
+  .sb-r{display:flex;justify-content:space-between;align-items:center;background:#111a24;border:1px solid var(--border2);border-radius:8px;padding:0.35rem 0.7rem;font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--text-mid);}
+  .sb-r b{color:var(--green-light);font-size:1.3rem;}
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0.6rem;margin:0.9rem 0;}
+  .tri>div{border:2px solid;border-radius:12px;padding:0.7rem 0.4rem;text-align:center;background:var(--track);}
+  .tri .tt{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:1.5px;display:block;}
+  .tri .td{font-size:0.76rem;color:var(--text-mid);line-height:1.4;display:block;margin-top:0.2rem;}
+  .tri .tn{font-size:1.7rem;display:block;margin-bottom:0.1rem;}
+  .tri .a{border-color:var(--steel-light);} .tri .a .tt{color:var(--steel-light);}
+  .tri .b{border-color:var(--amber);} .tri .b .tt{color:var(--amber-light);}
+  .tri .c{border-color:var(--green);} .tri .c .tt{color:var(--green-light);}
+  .nl-svg{width:100%;max-width:400px;height:auto;overflow:visible;}
+  .nl-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .dt td.r-mean{color:var(--steel-light);} .dt td.r-med{color:var(--amber-light);} .dt td.r-mod{color:var(--green-light);}
+  .cvr{display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin:1rem 0;}
+  .cvr .chipx{border:2px solid;border-radius:99px;padding:0.35rem 1rem;font-family:'Rajdhani',sans-serif;font-weight:800;letter-spacing:2px;font-size:1rem;}
+  .chipx.a{border-color:var(--steel-light);color:var(--steel-light);background:var(--steel-bg);}
+  .chipx.b{border-color:var(--amber);color:var(--amber-light);background:var(--amber-bg);}
+  .chipx.c{border-color:var(--green);color:var(--green-light);background:var(--green-bg);}
+  .ans-line{display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;margin-top:0.6rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);}
+  .ans-line input{width:84px;text-align:center;background:var(--card);border:2px solid var(--border2);border-radius:8px;color:var(--text);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;padding:0.35rem 0.5rem;outline:none;}
+  .ans-line input:focus{border-color:var(--amber);}
+  .ans-line .fbk{flex:1 1 100%;margin-top:0.2rem;}
+  @media (max-width:480px){.nc{width:44px;height:60px;font-size:1.4rem;}.tri{gap:0.4rem;}.tri .td{font-size:0.7rem;}.sb-g{grid-template-columns:1fr;}}
+
+  /* ===== lesson 44: sifat & hubungan bangun datar ===== */
+  .sh-svg{width:100%;max-width:230px;height:auto;overflow:visible;display:block;margin:0 auto;}
+  .sh-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .sh-svg .sf-steel{fill:rgba(74,144,184,0.22);stroke:#4a90b8;stroke-width:2.5;stroke-linejoin:round;}
+  .sh-svg .sf-amber{fill:rgba(240,168,48,0.2);stroke:#f0a830;stroke-width:2.5;stroke-linejoin:round;}
+  .sh-svg .sf-green{fill:rgba(72,200,112,0.18);stroke:#48c870;stroke-width:2.5;stroke-linejoin:round;}
+  .sh-svg .sf-violet{fill:rgba(124,58,237,0.2);stroke:#a78bfa;stroke-width:2.5;stroke-linejoin:round;}
+  .sh-svg .sf-plain{fill:rgba(74,144,184,0.12);stroke:none;}
+  .sh-svg .mk-t{stroke:#f0a830;stroke-width:2.5;stroke-linecap:round;fill:none;}
+  .sh-svg .mk-a{stroke:#48c870;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+  .sh-svg .mk-r{stroke:#c9b8ff;stroke-width:2.2;fill:none;stroke-linejoin:miter;}
+  .sh-svg .mk-arc{stroke:#c9b8ff;stroke-width:2.3;fill:none;}
+  .sh-svg .mk-arc.g{stroke:#48c870;}
+  .sh-svg .vd{fill:#1c2533;stroke:#f0a830;stroke-width:3;}
+  .sh-svg .vt{font-size:15px;fill:#dce8f0;}
+  .sh-svg .at{font-size:12px;fill:#c9b8ff;}
+  .sh-svg .at.g{fill:#80e0a0;font-size:13px;}
+  .geo-wrap{display:flex;justify-content:center;margin:0.9rem 0 0.4rem;}
+  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;width:100%;max-width:420px;}
+  .tcell{position:relative;background:#263545;border:1px solid #344858;border-radius:10px;padding:0.9rem 0.2rem 0.2rem;}
+  .tcell .tlt{position:absolute;top:0.35rem;left:0.55rem;font-family:'Rajdhani',sans-serif;font-weight:800;color:#f0a830;font-size:1rem;}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;width:100%;max-width:440px;}
+  .duo .dcell{background:#263545;border:1px solid #344858;border-radius:10px;padding:0.5rem 0.3rem;text-align:center;}
+  .duo .dn{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:1px;color:#f8c870;margin-top:0.2rem;text-transform:uppercase;}
+  .mkl{display:flex;flex-wrap:wrap;gap:0.4rem 1rem;justify-content:center;font-size:0.78rem;color:#9ab0c0;margin:0.5rem 0 0.8rem;}
+  .mkl span{display:flex;align-items:center;gap:0.35rem;}
+  .mkl svg{width:26px;height:20px;overflow:visible;flex-shrink:0;}
+  .mkl .mk-t{stroke:#f0a830;stroke-width:2.5;stroke-linecap:round;fill:none;}
+  .mkl .mk-a{stroke:#48c870;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+  .mkl .mk-r{stroke:#c9b8ff;stroke-width:2.2;fill:none;}
+  .fam{display:grid;grid-template-columns:repeat(2,1fr);gap:0.8rem;margin:0.9rem 0;}
+  .fam .fm:last-child:nth-child(odd){grid-column:1/-1;}
+  @media (max-width:480px){.fam{grid-template-columns:1fr;}}
+  .fm{background:var(--track);border:1px solid var(--border2);border-radius:12px;padding:0.8rem 0.8rem 0.9rem;}
+  .fm .sh-svg{max-width:190px;}
+  .fm-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:1.5px;color:var(--amber-light);text-transform:uppercase;margin:0.2rem 0 0.4rem;text-align:center;}
+  .fm ul{list-style:none;font-size:0.82rem;color:var(--text-mid);line-height:1.5;}
+  .fm li{display:flex;gap:0.4rem;margin-bottom:0.25rem;}
+  .fm li::before{content:'•';color:var(--amber);flex-shrink:0;}
+  .tg3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin:0.6rem 0;}
+  .tg3 .tg{background:var(--track);border:1px solid var(--border2);border-radius:10px;padding:0.5rem 0.3rem 0.6rem;text-align:center;}
+  .tg3 .tg .sh-svg{max-width:120px;}
+  .tg-t{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:0.5px;color:var(--text);line-height:1.25;margin-top:0.2rem;display:block;}
+  .tg-d{font-size:0.72rem;color:var(--text-mid);line-height:1.4;display:block;margin-top:0.15rem;}
+  .grp-h{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;margin:1rem 0 0.2rem;}
+  .grp-h.a{color:var(--steel-light);} .grp-h.b{color:var(--violet-light);}
+  .vn-svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto;}
+  .vn-svg text{font-family:'Rajdhani',sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:central;}
+  .vn-out{fill:rgba(74,144,184,0.07);stroke:#4a90b8;stroke-width:2;stroke-dasharray:6 4;}
+  .vn-a{fill:rgba(240,168,48,0.16);stroke:#f0a830;stroke-width:2.5;}
+  .vn-b{fill:rgba(124,58,237,0.16);stroke:#a78bfa;stroke-width:2.5;}
+  .vn-x{fill:rgba(72,200,112,0.3);stroke:#48c870;stroke-width:2.5;}
+  .vn-t{font-size:15px;fill:#dce8f0;}
+  .vn-t.o{fill:#7ab8d8;font-size:14px;letter-spacing:2px;}
+  .vn-t.a{fill:#f8c870;} .vn-t.b{fill:#c9b8ff;} .vn-t.x{fill:#80e0a0;font-size:16px;}
+  .vn-s{font-size:10px;fill:#9ab0c0;}
+  .nmcell{display:flex;align-items:center;gap:0.5rem;text-align:left;}
+  .nmcell .sh-svg{width:46px;flex-shrink:0;margin:0;}
+  .nmcell span{font-size:0.9rem;}
+  .dt.cmp td:not(:first-child){font-size:0.88rem;}
+  .rid{background:var(--track);border:1px solid var(--border2);border-radius:12px;padding:0.9rem 1rem;margin:0.8rem 0;}
+  .rid-h{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:2px;color:var(--amber);text-transform:uppercase;margin-bottom:0.3rem;}
+  .rid-q{font-size:0.95rem;color:var(--text);font-weight:700;line-height:1.6;}
+  .pk-wrap{margin:0.6rem 0;}
+  .pk-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.5rem 0;}
+  .pk{background:var(--track);border:2px solid var(--border2);color:var(--text);border-radius:8px;padding:0.5rem 0.9rem;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:0.95rem;cursor:pointer;transition:all 0.15s;}
+  .pk:hover{border-color:var(--amber);}
+  .pk.ok{border-color:var(--green);background:var(--green-bg);color:var(--green-light);}
+  .pk.no{border-color:var(--red);background:var(--red-bg);}
+  .pk:disabled{cursor:default;}
+  .qn{font-family:'Rajdhani',sans-serif;font-weight:800;color:var(--amber);}
+  @media (max-width:480px){.tg3{gap:0.35rem;}.tg-d{font-size:0.68rem;}.fm .sh-svg{max-width:200px;}
+    .dt.cmp th{font-size:0.66rem;letter-spacing:0;padding:0.45rem 0.3rem;}
+    .dt.cmp td{padding:0.4rem 0.3rem;font-size:0.8rem;}
+    .dt.cmp td:first-child{padding-left:0.4rem;}
+    .nmcell{flex-direction:column;gap:0.15rem;text-align:center;}
+    .nmcell .sh-svg{width:40px;}
+    .nmcell span{font-size:0.74rem;line-height:1.2;}
+    .dt.cmp{min-width:0;width:100%;}}
+  .tip-list li>span{display:block;}
+</style>
+</head>
+<body>
+<div class="track-strip"><div class="sleepers"></div><div class="track-rail"></div><div class="track-rail"></div></div>
+
+<nav>
+  <a href="../../../index.html">MATH ARENA</a><span>/</span>
+  <a href="../fatih_0560.html">FATIH</a><span>/</span>
+  <a href="lesson45.html">LESSON 45</a><span>/</span>
+  <span class="cur">MATERI</span>
+</nav>
+
+<div class="wrap">
+  <div class="sec-badge">🕵️ Materi · Lesson 45</div>
+  <h1>Angle Detective: <span>Mengenal Sudut dan Pengukurannya</span></h1>
+  <p class="intro">Seberapa besar bukaan sebuah sudut? Amati dulu, bandingkan, kenali jenisnya, baru ukur dengan busur derajat.</p>
+  <div class="dots" id="dots"></div>
+  <div class="slides-wrap" id="slides"><div class="slide"><div class="card"><div class="card-label amber">🕵️ Selamat Datang · Slide 1</div><h2>Angle Detective: Mengenal Sudut dan Pengukurannya</h2><p><strong>Bisakah kita menebak besar sudut hanya dari bentuknya?</strong> Seberapa besar bukaannya?</p><div class="geo-wrap"><div class="tgrid"><div class="tcell"><span class="tlt">A</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 122.5,107.0 Z" fill="#48c87033" stroke="#48c870" stroke-width="2.5"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="160.6" y2="85.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#48c870"/></svg></div><div class="tcell"><span class="tlt">B</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 81.6,101.6 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="50.5" y2="70.5" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#f0a830"/></svg></div><div class="tcell"><span class="tlt">C</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Jam menunjukkan pukul 2"><circle cx="100" cy="85" r="75" fill="#263545" stroke="#7ab8d8" stroke-width="3"/><text x="130.5" y="32.2" fill="#dce8f0" font-size="12">1</text><text x="152.8" y="54.5" fill="#dce8f0" font-size="12">2</text><text x="161.0" y="85.0" fill="#dce8f0" font-size="12">3</text><text x="152.8" y="115.5" fill="#dce8f0" font-size="12">4</text><text x="130.5" y="137.8" fill="#dce8f0" font-size="12">5</text><text x="100.0" y="146.0" fill="#dce8f0" font-size="12">6</text><text x="69.5" y="137.8" fill="#dce8f0" font-size="12">7</text><text x="47.2" y="115.5" fill="#dce8f0" font-size="12">8</text><text x="39.0" y="85.0" fill="#dce8f0" font-size="12">9</text><text x="47.2" y="54.5" fill="#dce8f0" font-size="12">10</text><text x="69.5" y="32.2" fill="#dce8f0" font-size="12">11</text><text x="100.0" y="24.0" fill="#dce8f0" font-size="12">12</text><line x1="100" y1="85" x2="100.0" y2="37.0" stroke="#f0a830" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="131.2" y2="67.0" stroke="#48c870" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div><div class="tcell"><span class="tlt">D</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Gunting terbuka"><line x1="100" y1="85" x2="163.4" y2="55.4" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="59.2" y2="104.0" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="47.4" cy="109.5" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><line x1="100" y1="85" x2="163.4" y2="114.6" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="59.2" y2="66.0" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="47.4" cy="60.5" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div></div></div><div class="geo-wrap"><svg class="sh-svg" viewBox="0 -5 340 190" style="max-width:460px" role="img" aria-label="Busur derajat dengan sebuah sudut"><path d="M20,170 A150,150 0 0 1 320,170 Z" fill="#7ab8d814" stroke="#7ab8d8" stroke-width="2"/><line x1="320.0" y1="170.0" x2="313.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="303.0" y="170.0" fill="#f0a830" font-size="9">180</text><text x="283.0" y="170.0" fill="#80e0a0" font-size="9">0</text><line x1="319.4" y1="156.9" x2="315.4" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="317.7" y1="144.0" x2="310.8" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="301.0" y="146.9" fill="#f0a830" font-size="9">170</text><text x="281.3" y="150.4" fill="#80e0a0" font-size="9">10</text><line x1="314.9" y1="131.2" x2="311.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="311.0" y1="118.7" x2="304.4" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="295.0" y="124.5" fill="#f0a830" font-size="9">160</text><text x="276.2" y="131.4" fill="#80e0a0" font-size="9">20</text><line x1="305.9" y1="106.6" x2="302.3" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="299.9" y1="95.0" x2="293.8" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="285.2" y="103.5" fill="#f0a830" font-size="9">150</text><text x="267.9" y="113.5" fill="#80e0a0" font-size="9">30</text><line x1="292.9" y1="84.0" x2="289.6" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="284.9" y1="73.6" x2="279.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="271.9" y="84.5" fill="#f0a830" font-size="9">140</text><text x="256.6" y="97.4" fill="#80e0a0" font-size="9">40</text><line x1="276.1" y1="63.9" x2="273.2" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="266.4" y1="55.1" x2="261.9" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="255.5" y="68.1" fill="#f0a830" font-size="9">130</text><text x="242.6" y="83.4" fill="#80e0a0" font-size="9">50</text><line x1="256.0" y1="47.1" x2="253.7" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="245.0" y1="40.1" x2="241.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="236.5" y="54.8" fill="#f0a830" font-size="9">120</text><text x="226.5" y="72.1" fill="#80e0a0" font-size="9">60</text><line x1="233.4" y1="34.1" x2="231.7" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="221.3" y1="29.0" x2="218.9" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="215.5" y="45.0" fill="#f0a830" font-size="9">110</text><text x="208.6" y="63.8" fill="#80e0a0" font-size="9">70</text><line x1="208.8" y1="25.1" x2="207.8" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="196.0" y1="22.3" x2="194.8" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="193.1" y="39.0" fill="#f0a830" font-size="9">100</text><text x="189.6" y="58.7" fill="#80e0a0" font-size="9">80</text><line x1="183.1" y1="20.6" x2="182.7" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="170.0" y1="20.0" x2="170.0" y2="27.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="170.0" y="37.0" fill="#f0a830" font-size="9">90</text><text x="170.0" y="57.0" fill="#80e0a0" font-size="9">90</text><line x1="156.9" y1="20.6" x2="157.3" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="144.0" y1="22.3" x2="145.2" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="146.9" y="39.0" fill="#f0a830" font-size="9">80</text><text x="150.4" y="58.7" fill="#80e0a0" font-size="9">100</text><line x1="131.2" y1="25.1" x2="132.2" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="118.7" y1="29.0" x2="121.1" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="124.5" y="45.0" fill="#f0a830" font-size="9">70</text><text x="131.4" y="63.8" fill="#80e0a0" font-size="9">110</text><line x1="106.6" y1="34.1" x2="108.3" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="95.0" y1="40.1" x2="98.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="103.5" y="54.8" fill="#f0a830" font-size="9">60</text><text x="113.5" y="72.1" fill="#80e0a0" font-size="9">120</text><line x1="84.0" y1="47.1" x2="86.3" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="73.6" y1="55.1" x2="78.1" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="84.5" y="68.1" fill="#f0a830" font-size="9">50</text><text x="97.4" y="83.4" fill="#80e0a0" font-size="9">130</text><line x1="63.9" y1="63.9" x2="66.8" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="55.1" y1="73.6" x2="60.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="68.1" y="84.5" fill="#f0a830" font-size="9">40</text><text x="83.4" y="97.4" fill="#80e0a0" font-size="9">140</text><line x1="47.1" y1="84.0" x2="50.4" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="40.1" y1="95.0" x2="46.2" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="54.8" y="103.5" fill="#f0a830" font-size="9">30</text><text x="72.1" y="113.5" fill="#80e0a0" font-size="9">150</text><line x1="34.1" y1="106.6" x2="37.7" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="29.0" y1="118.7" x2="35.6" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="45.0" y="124.5" fill="#f0a830" font-size="9">20</text><text x="63.8" y="131.4" fill="#80e0a0" font-size="9">160</text><line x1="25.1" y1="131.2" x2="29.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="22.3" y1="144.0" x2="29.2" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="39.0" y="146.9" fill="#f0a830" font-size="9">10</text><text x="58.7" y="150.4" fill="#80e0a0" font-size="9">170</text><line x1="20.6" y1="156.9" x2="24.6" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="20.0" y1="170.0" x2="27.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="37.0" y="170.0" fill="#f0a830" font-size="9">0</text><text x="57.0" y="170.0" fill="#80e0a0" font-size="9">180</text><line x1="170" y1="170" x2="332.0" y2="170.0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="170" x2="225.4" y2="17.8" stroke="#e85040" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="170" r="5" fill="#e85040"/></svg></div></div><div class="nav-btns"><button class="btn btn-ghost" disabled>← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label steel">✂️ Konsep · Slide 2</div><h2>Apa Itu Sudut?</h2><p>Perhatikan bukaannya. Mana yang lebih lebar?</p><div class="geo-wrap"><div class="tgrid"><div class="tcell"><span class="tlt">1</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Gunting hampir tertutup"><line x1="100" y1="85" x2="169.6" y2="77.7" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="55.2" y2="89.7" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="42.3" cy="91.1" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><line x1="100" y1="85" x2="169.6" y2="92.3" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="55.2" y2="80.3" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="42.3" cy="78.9" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div><div class="tcell"><span class="tlt">2</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Gunting terbuka lebar"><line x1="100" y1="85" x2="157.3" y2="44.8" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="63.1" y2="110.8" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="52.5" cy="118.3" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><line x1="100" y1="85" x2="157.3" y2="125.2" stroke="#7ab8d8" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="85" x2="63.1" y2="59.2" stroke="#7ab8d8" stroke-width="4" stroke-linecap="round"/><circle cx="52.5" cy="51.7" r="13" fill="none" stroke="#f0a830" stroke-width="4"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div><div class="tcell"><span class="tlt">3</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Pintu terbuka sedikit"><line x1="50" y1="140" x2="130" y2="140" stroke="#586878" stroke-width="5" stroke-linecap="round"/><path d="M50,140 L85.0,140.0 A35,35 0 0 0 80.3,122.5 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="50" y1="140" x2="119.3" y2="100.0" stroke="#f8c870" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="140" r="5" fill="#fff"/></svg></div><div class="tcell"><span class="tlt">4</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Pintu terbuka lebar"><line x1="50" y1="140" x2="130" y2="140" stroke="#586878" stroke-width="5" stroke-linecap="round"/><path d="M50,140 L85.0,140.0 A35,35 0 0 0 40.9,106.2 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="50" y1="140" x2="29.3" y2="62.7" stroke="#f8c870" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="140" r="5" fill="#fff"/></svg></div></div></div><div class="geo-wrap"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Jam menunjukkan pukul 4"><circle cx="100" cy="85" r="75" fill="#263545" stroke="#7ab8d8" stroke-width="3"/><text x="130.5" y="32.2" fill="#dce8f0" font-size="12">1</text><text x="152.8" y="54.5" fill="#dce8f0" font-size="12">2</text><text x="161.0" y="85.0" fill="#dce8f0" font-size="12">3</text><text x="152.8" y="115.5" fill="#dce8f0" font-size="12">4</text><text x="130.5" y="137.8" fill="#dce8f0" font-size="12">5</text><text x="100.0" y="146.0" fill="#dce8f0" font-size="12">6</text><text x="69.5" y="137.8" fill="#dce8f0" font-size="12">7</text><text x="47.2" y="115.5" fill="#dce8f0" font-size="12">8</text><text x="39.0" y="85.0" fill="#dce8f0" font-size="12">9</text><text x="47.2" y="54.5" fill="#dce8f0" font-size="12">10</text><text x="69.5" y="32.2" fill="#dce8f0" font-size="12">11</text><text x="100.0" y="24.0" fill="#dce8f0" font-size="12">12</text><line x1="100" y1="85" x2="100.0" y2="37.0" stroke="#f0a830" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="131.2" y2="103.0" stroke="#48c870" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div><p><strong>Sudut</strong> adalah besar bukaan yang terbentuk ketika dua sinar garis bertemu pada satu titik pangkal.</p><div class="geo-wrap"><svg class="sh-svg" viewBox="0 0 260 170" style="max-width:400px" role="img" aria-label="Gambar sudut"><path d="M60,135 L102.0,135.0 A42,42 0 0 0 87.0,102.8 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="60" y1="135" x2="230" y2="135" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="60" y1="135" x2="162.8" y2="12.4" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="135" r="7" fill="#e85040"/><text x="55" y="157" fill="#ff8a7a" font-size="15">titik sudut</text><text x="185" y="152" fill="#7ab8d8" font-size="15">kaki sudut</text><text x="105" y="30" fill="#7ab8d8" font-size="15">kaki sudut</text><text x="160" y="105" fill="#f0a830" font-size="15">daerah sudut</text></svg></div><div class="callout"><span class="callout-icon">💡</span><span>Sudut menunjukkan <strong>besar bukaan</strong>, bukan panjang garis pembentuknya.</span></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label amber">🎨 Jenis Sudut · Slide 3</div><h2>Lima Jenis Sudut</h2><p>Kelompokkan sudut dari besar bukaannya.</p><div class="quote" style="border-color:#48c870;background:#48c87018;text-align:center"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 118.4,101.6 Z" fill="#48c87033" stroke="#48c870" stroke-width="2.5"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="149.5" y2="70.5" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#48c870"/><text x="141.6" y="102.8" fill="#48c870" font-size="15">45°</text></svg><strong style="color:#48c870">Sudut Lancip</strong>: kurang dari 90°</div><div class="quote" style="border-color:#7ab8d8;background:#7ab8d818;text-align:center"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><polyline points="116.0,120.0 116.0,104.0 100.0,104.0" fill="none" stroke="#7ab8d8" stroke-width="3"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="100.0" y2="50.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#7ab8d8"/><text x="131.8" y="88.2" fill="#7ab8d8" font-size="15">90°</text></svg><strong style="color:#7ab8d8">Sudut Siku-siku</strong>: tepat 90°</div><div class="quote" style="border-color:#f0a830;background:#f0a83018;text-align:center"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 87.0,97.5 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="65.0" y2="59.4" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#f0a830"/><text x="122.5" y="81.0" fill="#f0a830" font-size="15">120°</text></svg><strong style="color:#f0a830">Sudut Tumpul</strong>: antara 90° dan 180°</div><div class="quote" style="border-color:#a78bfa;background:#a78bfa18;text-align:center"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 74.0,120.0 Z" fill="#a78bfa33" stroke="#a78bfa" stroke-width="2.5"/><line x1="100" y1="120" x2="170.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="30.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#a78bfa"/><text x="100.0" y="75.0" fill="#a78bfa" font-size="15">180°</text></svg><strong style="color:#a78bfa">Sudut Lurus</strong>: tepat 180°</div><div class="quote" style="border-color:#e85040;background:#e8504018;text-align:center"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,90 L126.0,90.0 A26,26 0 1 0 100.0,116.0 Z" fill="#e8504033" stroke="#e85040" stroke-width="2.5"/><line x1="100" y1="90" x2="170.0" y2="90.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="90" x2="100.0" y2="160.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="90" r="4.5" fill="#e85040"/><text x="68.2" y="58.2" fill="#e85040" font-size="15">270°</text></svg><strong style="color:#e85040">Sudut Refleks</strong>: antara 180° dan 360°</div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label steel">👀 Bandingkan · Slide 4</div><h2>Mana yang Lebih Besar?</h2><p>Menurutmu, sudut manakah yang lebih besar?</p><div class="geo-wrap"><div class="duo"><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 119.9,103.3 Z" fill="#7ab8d833" stroke="#7ab8d8" stroke-width="2.5"/><line x1="100" y1="120" x2="185.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="165.1" y2="65.4" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#7ab8d8"/></svg><div class="dn">Sudut A</div></div><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 108.9,95.6 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="120" x2="140.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="113.7" y2="82.4" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#f0a830"/></svg><div class="dn">Sudut B</div></div></div></div><p>Lihat lebar bukaannya. Panjang kaki sudut <strong>tidak</strong> menentukan besar sudut.</p><p>Dua sudut ini sama besar, walau panjang kakinya berbeda:</p><div class="geo-wrap"><div class="duo"><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 116.7,100.1 Z" fill="#48c87033" stroke="#48c870" stroke-width="2.5"/><line x1="100" y1="120" x2="185.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="154.6" y2="54.9" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#48c870"/><text x="140.8" y="101.0" fill="#48c870" font-size="15">50°</text></svg><div class="dn">50°, kaki panjang</div></div><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 116.7,100.1 Z" fill="#48c87033" stroke="#48c870" stroke-width="2.5"/><line x1="100" y1="120" x2="150.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="132.1" y2="81.7" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#48c870"/><text x="140.8" y="101.0" fill="#48c870" font-size="15">50°</text></svg><div class="dn">50°, kaki pendek</div></div></div></div><div class="callout"><span class="callout-icon">💬</span><span>Diskusikan: apakah dua sudut dengan panjang garis berbeda bisa memiliki besar yang sama? Beri contohmu sendiri!</span></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label amber">🔄 Derajat · Slide 5</div><h2>Mengenal Satuan Derajat (°)</h2><p>Besar sudut diukur dengan satuan <strong>derajat (°)</strong>.</p><div class="geo-wrap"><div class="tgrid"><div class="tcell"><span class="tlt">¼</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:170px" role="img" aria-label="Gambar sudut"><circle cx="100" cy="85" r="65" fill="#263545" stroke="#586878" stroke-width="2"/><polyline points="116.0,85.0 116.0,69.0 100.0,69.0" fill="none" stroke="#f0a830" stroke-width="3"/><line x1="100" y1="85" x2="165" y2="85" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="100.0" y2="20.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/></svg><p style="text-align:center">90° = seperempat putaran</p></div><div class="tcell"><span class="tlt">½</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:170px" role="img" aria-label="Gambar sudut"><circle cx="100" cy="85" r="65" fill="#263545" stroke="#586878" stroke-width="2"/><path d="M100,85 L165.0,85.0 A65,65 0 0 0 35.0,85.0 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="85" x2="165" y2="85" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="35.0" y2="85.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/></svg><p style="text-align:center">180° = setengah putaran</p></div><div class="tcell"><span class="tlt">¾</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:170px" role="img" aria-label="Gambar sudut"><circle cx="100" cy="85" r="65" fill="#263545" stroke="#586878" stroke-width="2"/><path d="M100,85 L165.0,85.0 A65,65 0 1 0 100.0,150.0 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="85" x2="165" y2="85" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="100.0" y2="150.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/></svg><p style="text-align:center">270° = tiga perempat</p></div><div class="tcell"><span class="tlt">1</span><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:170px" role="img" aria-label="Gambar sudut"><circle cx="100" cy="85" r="65" fill="#263545" stroke="#586878" stroke-width="2"/><circle cx="100" cy="85" r="65" fill="#f0a83033" stroke="#f0a830" stroke-width="3"/><line x1="100" y1="85" x2="165" y2="85" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="165.0" y2="85.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/></svg><p style="text-align:center">360° = satu putaran</p></div></div></div><div class="callout"><span class="callout-icon">📈</span><span>Semakin besar bukaan sudut, semakin besar ukuran derajatnya.</span></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label steel">📐 Busur Derajat · Slide 6</div><h2>Mengukur Sudut dengan Busur</h2><p>Contoh: mengukur sudut 60°.</p><div class="geo-wrap"><svg class="sh-svg" viewBox="0 -5 340 190" style="max-width:460px" role="img" aria-label="Busur derajat dengan sebuah sudut"><path d="M20,170 A150,150 0 0 1 320,170 Z" fill="#7ab8d814" stroke="#7ab8d8" stroke-width="2"/><line x1="320.0" y1="170.0" x2="313.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="303.0" y="170.0" fill="#f0a830" font-size="9">180</text><text x="283.0" y="170.0" fill="#80e0a0" font-size="9">0</text><line x1="319.4" y1="156.9" x2="315.4" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="317.7" y1="144.0" x2="310.8" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="301.0" y="146.9" fill="#f0a830" font-size="9">170</text><text x="281.3" y="150.4" fill="#80e0a0" font-size="9">10</text><line x1="314.9" y1="131.2" x2="311.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="311.0" y1="118.7" x2="304.4" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="295.0" y="124.5" fill="#f0a830" font-size="9">160</text><text x="276.2" y="131.4" fill="#80e0a0" font-size="9">20</text><line x1="305.9" y1="106.6" x2="302.3" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="299.9" y1="95.0" x2="293.8" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="285.2" y="103.5" fill="#f0a830" font-size="9">150</text><text x="267.9" y="113.5" fill="#80e0a0" font-size="9">30</text><line x1="292.9" y1="84.0" x2="289.6" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="284.9" y1="73.6" x2="279.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="271.9" y="84.5" fill="#f0a830" font-size="9">140</text><text x="256.6" y="97.4" fill="#80e0a0" font-size="9">40</text><line x1="276.1" y1="63.9" x2="273.2" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="266.4" y1="55.1" x2="261.9" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="255.5" y="68.1" fill="#f0a830" font-size="9">130</text><text x="242.6" y="83.4" fill="#80e0a0" font-size="9">50</text><line x1="256.0" y1="47.1" x2="253.7" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="245.0" y1="40.1" x2="241.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="236.5" y="54.8" fill="#f0a830" font-size="9">120</text><text x="226.5" y="72.1" fill="#80e0a0" font-size="9">60</text><line x1="233.4" y1="34.1" x2="231.7" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="221.3" y1="29.0" x2="218.9" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="215.5" y="45.0" fill="#f0a830" font-size="9">110</text><text x="208.6" y="63.8" fill="#80e0a0" font-size="9">70</text><line x1="208.8" y1="25.1" x2="207.8" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="196.0" y1="22.3" x2="194.8" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="193.1" y="39.0" fill="#f0a830" font-size="9">100</text><text x="189.6" y="58.7" fill="#80e0a0" font-size="9">80</text><line x1="183.1" y1="20.6" x2="182.7" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="170.0" y1="20.0" x2="170.0" y2="27.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="170.0" y="37.0" fill="#f0a830" font-size="9">90</text><text x="170.0" y="57.0" fill="#80e0a0" font-size="9">90</text><line x1="156.9" y1="20.6" x2="157.3" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="144.0" y1="22.3" x2="145.2" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="146.9" y="39.0" fill="#f0a830" font-size="9">80</text><text x="150.4" y="58.7" fill="#80e0a0" font-size="9">100</text><line x1="131.2" y1="25.1" x2="132.2" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="118.7" y1="29.0" x2="121.1" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="124.5" y="45.0" fill="#f0a830" font-size="9">70</text><text x="131.4" y="63.8" fill="#80e0a0" font-size="9">110</text><line x1="106.6" y1="34.1" x2="108.3" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="95.0" y1="40.1" x2="98.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="103.5" y="54.8" fill="#f0a830" font-size="9">60</text><text x="113.5" y="72.1" fill="#80e0a0" font-size="9">120</text><line x1="84.0" y1="47.1" x2="86.3" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="73.6" y1="55.1" x2="78.1" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="84.5" y="68.1" fill="#f0a830" font-size="9">50</text><text x="97.4" y="83.4" fill="#80e0a0" font-size="9">130</text><line x1="63.9" y1="63.9" x2="66.8" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="55.1" y1="73.6" x2="60.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="68.1" y="84.5" fill="#f0a830" font-size="9">40</text><text x="83.4" y="97.4" fill="#80e0a0" font-size="9">140</text><line x1="47.1" y1="84.0" x2="50.4" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="40.1" y1="95.0" x2="46.2" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="54.8" y="103.5" fill="#f0a830" font-size="9">30</text><text x="72.1" y="113.5" fill="#80e0a0" font-size="9">150</text><line x1="34.1" y1="106.6" x2="37.7" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="29.0" y1="118.7" x2="35.6" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="45.0" y="124.5" fill="#f0a830" font-size="9">20</text><text x="63.8" y="131.4" fill="#80e0a0" font-size="9">160</text><line x1="25.1" y1="131.2" x2="29.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="22.3" y1="144.0" x2="29.2" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="39.0" y="146.9" fill="#f0a830" font-size="9">10</text><text x="58.7" y="150.4" fill="#80e0a0" font-size="9">170</text><line x1="20.6" y1="156.9" x2="24.6" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="20.0" y1="170.0" x2="27.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="37.0" y="170.0" fill="#f0a830" font-size="9">0</text><text x="57.0" y="170.0" fill="#80e0a0" font-size="9">180</text><line x1="170" y1="170" x2="332.0" y2="170.0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="170" x2="251.0" y2="29.7" stroke="#e85040" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="170" r="5" fill="#e85040"/></svg></div><ol style="margin:.6rem 0 .6rem 1.3rem;line-height:1.9"><li>Letakkan <strong>titik pusat</strong> busur tepat pada titik sudut.</li><li>Sejajarkan <strong>garis dasar</strong> busur dengan salah satu kaki sudut.</li><li>Cari angka <strong>0°</strong> yang searah dengan kaki sudut itu (di gambar: skala hijau, dalam).</li><li>Ikuti skala itu sampai kaki sudut lainnya, lalu baca angkanya: <strong>60°</strong>.</li></ol><p><strong>Menggambar sudut 60°:</strong> buat satu kaki, taruh pusat busur di ujungnya, beri titik di angka 60, lalu tarik garis dari titik sudut ke titik itu.</p><div class="callout"><span class="callout-icon">⚠️</span><span>Jangan tertukar skala dalam dan luar. Pusat busur harus tepat di titik sudut. Baca dari arah 0° yang benar.</span></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label amber">🤝 Latihan Bersama · Slide 7</div><h2>Ayo Ukur Sudut!</h2><div class="quote"><strong>1.</strong> Sudut sebesar 35° termasuk jenis sudut apa?</div><div class="quote"><strong>2.</strong> Sudut sebesar 115° termasuk jenis sudut apa?</div><div class="quote"><strong>3.</strong> Berapa besar sudut yang ditunjukkan garis merah?</div><div class="geo-wrap"><svg class="sh-svg" viewBox="0 -5 340 190" style="max-width:460px" role="img" aria-label="Busur derajat dengan sebuah sudut"><path d="M20,170 A150,150 0 0 1 320,170 Z" fill="#7ab8d814" stroke="#7ab8d8" stroke-width="2"/><line x1="320.0" y1="170.0" x2="313.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="303.0" y="170.0" fill="#f0a830" font-size="9">180</text><text x="283.0" y="170.0" fill="#80e0a0" font-size="9">0</text><line x1="319.4" y1="156.9" x2="315.4" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="317.7" y1="144.0" x2="310.8" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="301.0" y="146.9" fill="#f0a830" font-size="9">170</text><text x="281.3" y="150.4" fill="#80e0a0" font-size="9">10</text><line x1="314.9" y1="131.2" x2="311.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="311.0" y1="118.7" x2="304.4" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="295.0" y="124.5" fill="#f0a830" font-size="9">160</text><text x="276.2" y="131.4" fill="#80e0a0" font-size="9">20</text><line x1="305.9" y1="106.6" x2="302.3" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="299.9" y1="95.0" x2="293.8" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="285.2" y="103.5" fill="#f0a830" font-size="9">150</text><text x="267.9" y="113.5" fill="#80e0a0" font-size="9">30</text><line x1="292.9" y1="84.0" x2="289.6" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="284.9" y1="73.6" x2="279.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="271.9" y="84.5" fill="#f0a830" font-size="9">140</text><text x="256.6" y="97.4" fill="#80e0a0" font-size="9">40</text><line x1="276.1" y1="63.9" x2="273.2" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="266.4" y1="55.1" x2="261.9" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="255.5" y="68.1" fill="#f0a830" font-size="9">130</text><text x="242.6" y="83.4" fill="#80e0a0" font-size="9">50</text><line x1="256.0" y1="47.1" x2="253.7" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="245.0" y1="40.1" x2="241.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="236.5" y="54.8" fill="#f0a830" font-size="9">120</text><text x="226.5" y="72.1" fill="#80e0a0" font-size="9">60</text><line x1="233.4" y1="34.1" x2="231.7" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="221.3" y1="29.0" x2="218.9" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="215.5" y="45.0" fill="#f0a830" font-size="9">110</text><text x="208.6" y="63.8" fill="#80e0a0" font-size="9">70</text><line x1="208.8" y1="25.1" x2="207.8" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="196.0" y1="22.3" x2="194.8" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="193.1" y="39.0" fill="#f0a830" font-size="9">100</text><text x="189.6" y="58.7" fill="#80e0a0" font-size="9">80</text><line x1="183.1" y1="20.6" x2="182.7" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="170.0" y1="20.0" x2="170.0" y2="27.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="170.0" y="37.0" fill="#f0a830" font-size="9">90</text><text x="170.0" y="57.0" fill="#80e0a0" font-size="9">90</text><line x1="156.9" y1="20.6" x2="157.3" y2="24.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="144.0" y1="22.3" x2="145.2" y2="29.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="146.9" y="39.0" fill="#f0a830" font-size="9">80</text><text x="150.4" y="58.7" fill="#80e0a0" font-size="9">100</text><line x1="131.2" y1="25.1" x2="132.2" y2="29.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="118.7" y1="29.0" x2="121.1" y2="35.6" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="124.5" y="45.0" fill="#f0a830" font-size="9">70</text><text x="131.4" y="63.8" fill="#80e0a0" font-size="9">110</text><line x1="106.6" y1="34.1" x2="108.3" y2="37.7" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="95.0" y1="40.1" x2="98.5" y2="46.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="103.5" y="54.8" fill="#f0a830" font-size="9">60</text><text x="113.5" y="72.1" fill="#80e0a0" font-size="9">120</text><line x1="84.0" y1="47.1" x2="86.3" y2="50.4" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="73.6" y1="55.1" x2="78.1" y2="60.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="84.5" y="68.1" fill="#f0a830" font-size="9">50</text><text x="97.4" y="83.4" fill="#80e0a0" font-size="9">130</text><line x1="63.9" y1="63.9" x2="66.8" y2="66.8" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="55.1" y1="73.6" x2="60.5" y2="78.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="68.1" y="84.5" fill="#f0a830" font-size="9">40</text><text x="83.4" y="97.4" fill="#80e0a0" font-size="9">140</text><line x1="47.1" y1="84.0" x2="50.4" y2="86.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="40.1" y1="95.0" x2="46.2" y2="98.5" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="54.8" y="103.5" fill="#f0a830" font-size="9">30</text><text x="72.1" y="113.5" fill="#80e0a0" font-size="9">150</text><line x1="34.1" y1="106.6" x2="37.7" y2="108.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="29.0" y1="118.7" x2="35.6" y2="121.1" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="45.0" y="124.5" fill="#f0a830" font-size="9">20</text><text x="63.8" y="131.4" fill="#80e0a0" font-size="9">160</text><line x1="25.1" y1="131.2" x2="29.0" y2="132.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="22.3" y1="144.0" x2="29.2" y2="145.2" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="39.0" y="146.9" fill="#f0a830" font-size="9">10</text><text x="58.7" y="150.4" fill="#80e0a0" font-size="9">170</text><line x1="20.6" y1="156.9" x2="24.6" y2="157.3" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><line x1="20.0" y1="170.0" x2="27.0" y2="170.0" stroke="#7ab8d8" stroke-width="1" stroke-linecap="round"/><text x="37.0" y="170.0" fill="#f0a830" font-size="9">0</text><text x="57.0" y="170.0" fill="#80e0a0" font-size="9">180</text><line x1="170" y1="170" x2="332.0" y2="170.0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="170" y1="170" x2="65.9" y2="45.9" stroke="#e85040" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="170" r="5" fill="#e85040"/></svg></div><div class="callout"><span class="callout-icon">🗣️</span><span>Jelaskan langkahmu: di mana titik pusatnya, mana garis dasarnya, dan skala mana yang kamu pakai?</span></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label steel">🕵️ Tantangan · Slide 8</div><h2>Detektif Sudut!</h2><div class="quote"><strong>Tantangan 1.</strong> Dua sudut besarnya 50°. Yang satu kakinya panjang, yang lain pendek. Apakah keduanya sama besar? Jelaskan.</div><div class="geo-wrap"><div class="duo"><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 116.7,100.1 Z" fill="#7ab8d833" stroke="#7ab8d8" stroke-width="2.5"/><line x1="100" y1="120" x2="185.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="154.6" y2="54.9" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#7ab8d8"/></svg><div class="dn">Sudut pertama</div></div><div class="dcell"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Sudut gambar"><path d="M100,120 L126.0,120.0 A26,26 0 0 0 116.7,100.1 Z" fill="#f0a83033" stroke="#f0a830" stroke-width="2.5"/><line x1="100" y1="120" x2="142.0" y2="120.0" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="120" x2="127.0" y2="87.8" stroke="#dce8f0" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="120" r="4.5" fill="#f0a830"/></svg><div class="dn">Sudut kedua</div></div></div></div><div class="quote"><strong>Tantangan 2.</strong> Sebuah sudut lebih besar dari 90° tetapi lebih kecil dari 180°. Apa jenisnya? Beri satu contoh ukurannya.</div><div class="quote"><strong>Tantangan 3.</strong> Jarum jam membentuk sudut siku-siku. Berapa besar sudutnya?</div><div class="geo-wrap"><svg class="sh-svg" viewBox="0 0 200 170" style="max-width:220px" role="img" aria-label="Jam menunjukkan pukul 3"><circle cx="100" cy="85" r="75" fill="#263545" stroke="#7ab8d8" stroke-width="3"/><text x="130.5" y="32.2" fill="#dce8f0" font-size="12">1</text><text x="152.8" y="54.5" fill="#dce8f0" font-size="12">2</text><text x="161.0" y="85.0" fill="#dce8f0" font-size="12">3</text><text x="152.8" y="115.5" fill="#dce8f0" font-size="12">4</text><text x="130.5" y="137.8" fill="#dce8f0" font-size="12">5</text><text x="100.0" y="146.0" fill="#dce8f0" font-size="12">6</text><text x="69.5" y="137.8" fill="#dce8f0" font-size="12">7</text><text x="47.2" y="115.5" fill="#dce8f0" font-size="12">8</text><text x="39.0" y="85.0" fill="#dce8f0" font-size="12">9</text><text x="47.2" y="54.5" fill="#dce8f0" font-size="12">10</text><text x="69.5" y="32.2" fill="#dce8f0" font-size="12">11</text><text x="100.0" y="24.0" fill="#dce8f0" font-size="12">12</text><line x1="100" y1="85" x2="100.0" y2="37.0" stroke="#f0a830" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="85" x2="136.0" y2="85.0" stroke="#48c870" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="85" r="5" fill="#fff"/></svg></div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><button class="btn btn-primary" onclick="nextSlide()">Selanjutnya →</button></div></div><div class="slide"><div class="card"><div class="card-label amber">🎟️ Rangkuman · Slide 9</div><h2>Recap & Exit Ticket</h2><ul style="margin:.6rem 0 .6rem 1.3rem;line-height:1.9"><li>Sudut adalah besar bukaan antara dua kaki sudut.</li><li>Besar sudut tidak ditentukan panjang garisnya.</li><li>Sudut diukur dalam derajat (°).</li><li>Jenisnya: lancip, siku-siku, tumpul, lurus, refleks.</li><li>Busur derajat dipakai untuk mengukur sudut.</li></ul><div class="quote"><strong>1.</strong> Sudut 75° termasuk jenis sudut apa?</div><div class="quote"><strong>2.</strong> Sudut 150° termasuk jenis sudut apa?</div><div class="quote"><strong>3.</strong> Mengapa panjang kaki sudut tidak menentukan besar sudut?</div><div class="quote"><strong>4.</strong> Apa langkah pertama saat menggunakan busur derajat?</div></div><div class="nav-btns"><button class="btn btn-ghost" onclick="prevSlide()">← Sebelumnya</button><a href="latihan45.html" class="btn btn-primary" style="text-decoration:none">Ke Latihan →</a></div></div></div>
+</div>
+
+<script>
+const TOTAL = 9;
+let cur = 0;
+const dotsEl = document.getElementById('dots');
+for(let i=0;i<TOTAL;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+function updateDots(){
+  document.querySelectorAll('.dot').forEach((d,i)=>{ d.className = 'dot' + (i===cur?' active':i<cur?' done':''); });
+}
+function goTo(n){
+  document.querySelectorAll('.slide')[cur].classList.remove('active');
+  cur = n;
+  document.querySelectorAll('.slide')[cur].classList.add('active');
+  updateDots();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextSlide(){ if(cur<TOTAL-1) goTo(cur+1); }
+function prevSlide(){ if(cur>0) goTo(cur-1); }
+document.querySelectorAll('.slide')[0].classList.add('active');
+
+function rv(btn){
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  if(btn.dataset.t===undefined) btn.dataset.t = btn.textContent;
+  btn.textContent = open ? 'Sembunyikan' : btn.dataset.t;
+}
+function pick(btn, ok, msg){
+  const wrap = btn.closest('.pk-wrap');
+  const fb = wrap.querySelector('.fbk');
+  if(ok){
+    wrap.querySelectorAll('.pk').forEach(b=>b.disabled=true);
+    btn.classList.add('ok');
+    fb.className='fbk show ok'; fb.textContent='✓ '+msg;
+  } else {
+    btn.classList.add('no');
+    fb.className='fbk show no'; fb.textContent='Belum tepat. '+msg;
+    setTimeout(()=>btn.classList.remove('no'),900);
+  }
+}
+function chk2(btn, ans, okmsg, hint){
+  const row = btn.closest('.ans-line');
+  const inp = row.querySelector('input');
+  const fb = row.querySelector('.fbk');
+  const raw = inp.value.trim().replace(',', '.');
+  if(raw===''){ fb.className='fbk show no'; fb.textContent='Isi jawabanmu dulu ya.'; return; }
+  if(Number(raw)===ans){ fb.className='fbk show ok'; fb.textContent='✓ '+okmsg; }
+  else { fb.className='fbk show no'; fb.textContent='Belum tepat. '+hint; }
+}
+</script>
+</body>
+</html>
